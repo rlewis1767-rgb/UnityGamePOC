@@ -7,8 +7,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int health = 3;
     [SerializeField] private int contactDamage = 1;
 
+    // NEW: shooting settings
+    [Header("Shooting")]
+    [SerializeField] private GameObject enemyBulletPrefab;
+    [SerializeField] private float fireInterval = 1.5f;
+
     private Rigidbody2D rb;
     private Transform player;
+    private float fireTimer; // NEW
 
     private void Awake()
     {
@@ -21,6 +27,36 @@ public class Enemy : MonoBehaviour
         if (playerObj != null)
         {
             player = playerObj.transform;
+        }
+
+        fireTimer = fireInterval; // NEW
+    }
+
+    // NEW: counts down and fires on a steady rhythm
+    private void Update()
+    {
+        if (player == null || enemyBulletPrefab == null)
+        {
+            return;
+        }
+
+        fireTimer -= Time.deltaTime;
+        if (fireTimer <= 0f)
+        {
+            Shoot();
+            fireTimer = fireInterval;
+        }
+    }
+
+    // NEW: fires one bullet straight at the player
+    private void Shoot()
+    {
+        Vector2 direction = ((Vector2)player.position - rb.position).normalized;
+        GameObject bulletObj = Instantiate(enemyBulletPrefab, rb.position, Quaternion.identity);
+
+        if (bulletObj.TryGetComponent<EnemyBullet>(out EnemyBullet bullet))
+        {
+            bullet.Initialize(direction);
         }
     }
 
