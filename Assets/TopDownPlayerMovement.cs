@@ -28,6 +28,6 @@ public class TopDownPlayerMovement:MonoBehaviour
     private void FixedUpdate()
     {
         // Move using physics in FixedUpdate (use rb.velocity if on Unity 2022 or older)
-        rb.velocity = moveInput * moveSpeed;
+        rb.linearVelocity = moveInput * moveSpeed;
     }
 }

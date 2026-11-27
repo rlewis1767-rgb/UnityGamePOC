@@ -15,7 +15,7 @@ public class Bullet : MonoBehaviour
 
     public void Launch(Vector2 direction)
     {
-        rb.velocity = direction.normalized * speed;
+        rb.linearVelocity = direction.normalized * speed;
         Destroy(gameObject, lifeTime);
     }
 

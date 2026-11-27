@@ -64,12 +64,12 @@ public class Enemy : MonoBehaviour
     {
         if (player == null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             return;
         }
 
         Vector2 direction = ((Vector2)player.position - rb.position).normalized;
-        rb.velocity = direction * moveSpeed;
+        rb.linearVelocity = direction * moveSpeed;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -93,9 +93,9 @@ public class Enemy : MonoBehaviour
         health -= damage;
         if (health <= 0)
         {
-            if (FindObjectsOfType<Enemy>().Length <= 1)
+            if (FindObjectsByType<Enemy>().Length <= 1)
             {
-                GameUI ui = FindObjectOfType<GameUI>();
+                GameUI ui = FindAnyObjectByType<GameUI>();
                 if (ui != null)
                 {
                     ui.ShowWin();
